@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadIQ — AI Lead Qualification Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       LeadIQ Design System Tokens (Light + Dark)
+       ===================================================================== */
+    :root {
+      --primary: #4338CA;
+      --on-primary: #FFFFFF;
+      --primary-container: #EEF2FF;
+      --on-primary-container: #312E81;
+      --secondary: #475569;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #F1F5F9;
+      --on-secondary-container: #1E293B;
+      --surface: #F8FAFC;
+      --surface-container-lowest: #FFFFFF;
+      --surface-container-low: #F8FAFC;
+      --surface-container: #F1F5F9;
+      --surface-container-high: #E2E8F0;
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+      --outline: #94A3B8;
+      --outline-variant: #E2E8F0;
+      --hot: #C2410C;
+      --on-hot: #FFFFFF;
+      --hot-container: #FFF1ED;
+      --on-hot-container: #9A3412;
+      --warm: #B45309;
+      --on-warm: #FFFFFF;
+      --warm-container: #FEF3C7;
+      --on-warm-container: #92400E;
+      --cold: #475569;
+      --on-cold: #FFFFFF;
+      --cold-container: #F1F5F9;
+      --on-cold-container: #334155;
+      --success: #15803D;
+      --on-success: #FFFFFF;
+      --success-container: #DCFCE7;
+      --on-success-container: #166534;
+      --error: #DC2626;
+      --on-error: #FFFFFF;
+      --error-container: #FEE2E2;
+      --on-error-container: #991B1B;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-drawer: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --backdrop: rgba(15, 23, 42, 0.35);
+
+      --radius-sm: 4px;
+      --radius-default: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --motion-fast: 120ms ease-out;
+      --motion-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
+      --motion-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+    }
+
+    html[data-theme="dark"] {
+      --primary: #818CF8;
+      --on-primary: #1E1B4B;
+      --primary-container: #312E81;
+      --on-primary-container: #E0E7FF;
+      --secondary: #94A3B8;
+      --on-secondary: #0F172A;
+      --secondary-container: #1E293B;
+      --on-secondary-container: #E2E8F0;
+      --surface: #0B0F19;
+      --surface-container-lowest: #0F172A;
+      --surface-container-low: #131C2E;
+      --surface-container: #1E293B;
+      --surface-container-high: #334155;
+      --on-surface: #F8FAFC;
+      --on-surface-variant: #94A3B8;
+      --outline: #475569;
+      --outline-variant: #1E293B;
+      --hot: #FB923C;
+      --on-hot: #431407;
+      --hot-container: #7C2D12;
+      --on-hot-container: #FFEDD5;
+      --warm: #FBBF24;
+      --on-warm: #451A03;
+      --warm-container: #78350F;
+      --on-warm-container: #FEF3C7;
+      --cold: #94A3B8;
+      --on-cold: #0F172A;
+      --cold-container: #334155;
+      --on-cold-container: #E2E8F0;
+      --success: #4ADE80;
+      --on-success: #052E16;
+      --success-container: #14532D;
+      --on-success-container: #DCFCE7;
+      --error: #F87171;
+      --on-error: #450A0A;
+      --error-container: #7F1D1D;
+      --on-error-container: #FEE2E2;
+
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --backdrop: rgba(2, 6, 23, 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* =====================================================================
+       Base & Typography
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--on-surface);
+      background-color: var(--surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       App Shell Layout (240px Sidebar + Fluid 1440px Workspace)
+       ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      background-color: var(--surface-container-lowest);
+      border-right: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+      z-index: 40;
+      transition: transform var(--motion-enter);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px 20px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--on-surface);
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-default);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: 8px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-default);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--motion-fast), color var(--motion-fast);
+    }
+
+    .nav-item:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-item.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-item.active .nav-count {
+      background-color: var(--surface-container-lowest);
+      color: var(--on-primary-container);
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: 16px;
+    }
+
+    .status-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-default);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .status-dot.ok { background-color: var(--success); }
+    .status-dot.warn { background-color: var(--warm); }
+    .status-dot.err { background-color: var(--error); }
+
+    .status-meta {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--on-surface-variant);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .main-wrapper {
+      flex: 1;
+      margin-left: 240px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: var(--surface-container-lowest);
+      border-bottom: 1px solid var(--outline-variant);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 35;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-drawer);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-topbar {
+        display: flex;
+      }
+      .workspace {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .workspace {
+        padding: 16px;
+        gap: 16px;
+      }
+    }
+
+    /* =====================================================================
+       Page Header & Buttons
+       ===================================================================== */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      letter-spacing: -0.4px;
+      color: var(--on-surface);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--on-surface-variant);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-default);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-lowest);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      padding: 7px 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    /* =====================================================================
+       Cards, KPI Strip & Onboarding Banner
+       ===================================================================== */
+    .card {
+      background-color: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 1023px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), background-color var(--motion-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--outline);
+    }
+
+    .kpi-card.active-filter {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 44px;
+      letter-spacing: -0.75px;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 767px) {
+      .kpi-value {
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.5px;
+      }
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .welcome-banner {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--surface-container-lowest) 0%, var(--primary-container) 140%);
+    }
+
+    .welcome-copy {
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .welcome-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--primary);
+    }
+
+    .welcome-copy h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+      letter-spacing: -0.25px;
+    }
+
+    .welcome-copy p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       Semantic Badges & Score Pills
+       ===================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+
+    .badge-hot {
+      background-color: var(--hot-container);
+      color: var(--on-hot-container);
+    }
+
+    .badge-warm {
+      background-color: var(--warm-container);
+      color: var(--on-warm-container);
+    }
+
+    .badge-cold {
+      background-color: var(--cold-container);
+      color: var(--on-cold-container);
+    }
+
+    .badge-success {
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    .badge-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .badge-neutral {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .badge-primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* =====================================================================
+       Toolbar, Distribution Bar & Data Table
+       ===================================================================== */
+    .table-panel {
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      background-color: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--radius-default);
+      gap: 2px;
+    }
+
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--motion-fast), color var(--motion-fast);
+    }
+
+    .pill-tab.active {
+      background-color: var(--surface-container-lowest);
+      color: var(--on-surface);
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-default);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-lowest);
+      color: var(--on-surface);
+      font-size: 13px;
+      line-height: 20px;
+      transition: border-color var(--motion-fast);
+    }
+
+    .input-control:hover, .select-control:hover, .textarea-control:hover {
+      border-color: var(--outline);
+    }
+
+    .search-input {
+      width: 240px;
+      padding-left: 32px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .tier-bar-wrap {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-bar-track {
+      height: 8px;
+      border-radius: var(--radius-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .tier-seg-hot { background-color: var(--hot); transition: width var(--motion-enter); }
+    .tier-seg-warm { background-color: var(--warm); transition: width var(--motion-enter); }
+    .tier-seg-cold { background-color: var(--cold); transition: width var(--motion-enter); }
+
+    .tier-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background-color var(--motion-fast);
+      cursor: pointer;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .lead-cell-name {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lead-cell-sub {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .score-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 108px;
+    }
+
+    .score-bar {
+      flex: 1;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      min-width: 48px;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+    }
+
+    .reason-truncate {
+      max-width: 320px;
+      color: var(--on-surface-variant);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--on-surface-variant);
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-width: 420px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       Forms & CSV Upload View
+       ===================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-pad {
+      padding: 24px;
+    }
+
+    .panel-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: -0.15px;
+    }
+
+    .panel-desc {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 639px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--outline);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-container-low);
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), background-color var(--motion-fast);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-default);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .alert-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .alert-success {
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    /* =====================================================================
+       Slide-over Detail Drawer
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--motion-exit);
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity var(--motion-enter);
+    }
+
+    .detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(480px, 100vw);
+      background-color: var(--surface-container-lowest);
+      border-left: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform var(--motion-exit);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-drawer.open {
+      transform: translateX(0);
+      transition: transform var(--motion-enter);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .drawer-score-hero {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .drawer-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--on-surface-variant);
+      margin-bottom: 6px;
+    }
+
+    .next-action-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-default);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    .meta-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-kv {
+      padding: 12px;
+      border-radius: var(--radius-default);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+
+    .drawer-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       Toast Notifications
+       ===================================================================== */
+    .toast-region {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background-color: var(--on-surface);
+      color: var(--surface-container-lowest);
+      padding: 10px 16px;
+      border-radius: var(--radius-default);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-drawer);
+      animation: toast-in var(--motion-enter) forwards;
+    }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Persistent Left Sidebar (240px) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-mark">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <span>LeadIQ</span>
+          </div>
+          <button id="closeSidebarBtn" class="btn btn-ghost btn-sm hidden" aria-label="Close navigation">✕</button>
+        </div>
+
+        <div class="nav-group-label">Workspace</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>Lead Queue</span>
+            </span>
+            <span id="navCountQualified" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="single">
+            <span class="nav-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+              <span>Qualify Lead</span>
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="csv">
+            <span class="nav-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>Upload CSV</span>
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="errors">
+            <span class="nav-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Skipped Rows</span>
+            </span>
+            <span id="navCountErrors" class="nav-count">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-header">
+            <span><span id="healthDot" class="status-dot warn"></span><span id="healthTitle">Checking API…</span></span>
+          </div>
+          <div id="healthMeta" class="status-meta">Loading provider status</div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="themeToggleBtn" class="btn btn-secondary btn-sm" type="button" title="Toggle light/dark mode">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark mode</span>
+          </button>
+          <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">API Docs ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="mobile-topbar">
+        <button id="openSidebarBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Open menu">☰ Menu</button>
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">⚡</span>
+          <span>LeadIQ</span>
+        </div>
+        <button id="mobileQuickSampleBtn" class="btn btn-primary btn-sm" type="button">Sample Leads</button>
+      </header>
+
+      <main class="workspace">
+        <!-- ===================== VIEW 1: OVERVIEW / QUEUE ===================== -->
+        <section id="view-overview" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Lead Qualification Workspace</h1>
+              <p class="page-subtitle">Triage inbound leads by intent, budget, and AI reasoning in seconds.</p>
+            </div>
+            <div class="header-actions">
+              <button id="runSampleBtn" class="btn btn-secondary" type="button">
+                Load Sample Leads
+              </button>
+              <button id="exportCsvBtn" class="btn btn-secondary" type="button" disabled>
+                Export CSV
+              </button>
+              <button id="goSingleBtn" class="btn btn-primary" type="button">
+                + Qualify Lead
+              </button>
+            </div>
+          </div>
+
+          <!-- First-time Welcome Banner -->
+          <div id="welcomeBanner" class="card welcome-banner" style="margin-top: 24px;">
+            <div class="welcome-copy">
+              <span class="welcome-eyebrow">Quick Start</span>
+              <h2>Score your sales pipeline in one click</h2>
+              <p>
+                Click <strong>Load Sample Leads</strong> to test 10 realistic B2B inquiries (including malformed rows),
+                upload your own CSV spreadsheet, or submit a single lead to see Hot / Warm / Cold triage.
+              </p>
+            </div>
+            <div class="header-actions">
+              <button id="bannerSampleBtn" class="btn btn-primary" type="button">Load 10 Sample Leads</button>
+              <button id="bannerUploadBtn" class="btn btn-secondary" type="button">Upload CSV</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="kpi-grid" style="margin-top: 24px;">
+            <button type="button" class="card kpi-card active-filter" data-kpi-filter="all">
+              <div class="kpi-top">
+                <span>Qualified Leads</span>
+                <span class="badge badge-neutral">Total</span>
+              </div>
+              <div id="kpiTotal" class="kpi-value">0</div>
+              <div id="kpiAvgScore" class="kpi-foot tabular-nums">Avg score: —</div>
+            </button>
+
+            <button type="button" class="card kpi-card" data-kpi-filter="hot">
+              <div class="kpi-top">
+                <span>Hot Leads</span>
+                <span class="badge badge-hot">🔥 70–100</span>
+              </div>
+              <div id="kpiHot" class="kpi-value">0</div>
+              <div class="kpi-foot">Ready for immediate outreach</div>
+            </button>
+
+            <button type="button" class="card kpi-card" data-kpi-filter="warm">
+              <div class="kpi-top">
+                <span>Warm Leads</span>
+                <span class="badge badge-warm">⚡ 40–69</span>
+              </div>
+              <div id="kpiWarm" class="kpi-value">0</div>
+              <div class="kpi-foot">Discovery call & nurture</div>
+            </button>
+
+            <button type="button" class="card kpi-card" data-kpi-filter="cold">
+              <div class="kpi-top">
+                <span>Cold Leads</span>
+                <span class="badge badge-cold">❄ 0–39</span>
+              </div>
+              <div id="kpiCold" class="kpi-value">0</div>
+              <div id="kpiSkippedNote" class="kpi-foot tabular-nums">0 skipped rows</div>
+            </button>
+          </div>
+
+          <!-- Leads Table Card -->
+          <div class="card table-panel" style="margin-top: 24px;">
+            <div class="table-toolbar">
+              <div class="toolbar-left">
+                <div class="pill-tabs" role="tablist" aria-label="Filter by lead tier">
+                  <button class="pill-tab active" data-tier-tab="all" type="button">All</button>
+                  <button class="pill-tab" data-tier-tab="hot" type="button">Hot</button>
+                  <button class="pill-tab" data-tier-tab="warm" type="button">Warm</button>
+                  <button class="pill-tab" data-tier-tab="cold" type="button">Cold</button>
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <div class="search-wrap">
+                  <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input id="searchInput" class="input-control search-input" type="search" placeholder="Search name, company, email…" />
+                </div>
+                <select id="sortSelect" class="select-control" style="width: auto;">
+                  <option value="score-desc">Score: High → Low</option>
+                  <option value="score-asc">Score: Low → High</option>
+                  <option value="budget-desc">Budget: High → Low</option>
+                  <option value="recent">Most Recent</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="tierBarWrap" class="tier-bar-wrap hidden">
+              <div class="tier-bar-track" aria-hidden="true">
+                <div id="segHot" class="tier-seg-hot" style="width: 0%;"></div>
+                <div id="segWarm" class="tier-seg-warm" style="width: 0%;"></div>
+                <div id="segCold" class="tier-seg-cold" style="width: 0%;"></div>
+              </div>
+              <div id="tierLegend" class="tier-legend tabular-nums"></div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Lead & Company</th>
+                    <th>Budget</th>
+                    <th>Source</th>
+                    <th>Score</th>
+                    <th>Tier</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="emptyQueueState" class="empty-state">
+              <h3>No leads in your workspace yet</h3>
+              <p>Load the built-in 10 sample leads, upload a CSV file, or qualify a single lead to populate your triage table.</p>
+              <div class="header-actions" style="margin-top: 8px;">
+                <button id="emptySampleBtn" class="btn btn-primary" type="button">Load Sample Leads</button>
+                <button id="emptySingleBtn" class="btn btn-secondary" type="button">Qualify Single Lead</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 2: QUALIFY SINGLE LEAD ===================== -->
+        <section id="view-single" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Qualify Single Lead</h1>
+              <p class="page-subtitle">Submit an inbound inquiry to score it instantly and add it to your queue.</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 24px;">
+            <div class="card panel-pad">
+              <h2 class="panel-title">Lead Details</h2>
+              <p class="panel-desc">Try a realistic preset or enter your own prospect details.</p>
+
+              <div class="preset-row">
+                <button type="button" class="btn btn-secondary btn-sm" data-preset="hot">🔥 Hot Enterprise Preset</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-preset="warm">⚡ Warm Mid-Market Preset</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-preset="cold">❄ Cold Research Preset</button>
+              </div>
+
+              <form id="singleLeadForm" class="form-grid" novalidate>
+                <div class="form-field">
+                  <label class="field-label" for="leadName">Full name *</label>
+                  <input id="leadName" class="input-control" type="text" required placeholder="e.g. Sarah Jenkins" />
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="leadEmail">Work email *</label>
+                  <input id="leadEmail" class="input-control" type="email" required placeholder="e.g. sarah@cloudscale.io" />
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="leadCompany">Company *</label>
+                  <input id="leadCompany" class="input-control" type="text" required placeholder="e.g. CloudScale Inc" />
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="leadBudget">Estimated budget (USD) *</label>
+                  <input id="leadBudget" class="input-control tabular-nums" type="number" min="0" step="100" required placeholder="e.g. 50000" />
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="leadSource">Acquisition source *</label>
+                  <select id="leadSource" class="select-control">
+                    <option value="referral">Referral</option>
+                    <option value="website">Website / Inbound</option>
+                    <option value="demo_request">Demo Request</option>
+                    <option value="webinar">Webinar / Event</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="organic">Organic Search</option>
+                    <option value="cold_outreach">Cold Outreach</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="leadEngine">Scoring engine</label>
+                  <select id="leadEngine" class="select-control">
+                    <option value="auto">Auto (AI + Rule Fallback)</option>
+                    <option value="rule">Offline Rule-Based Only</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label class="field-label" for="leadMessage">Inquiry message *</label>
+                  <textarea id="leadMessage" class="textarea-control" rows="4" required placeholder="Describe their timeline, team size, or buying intent…"></textarea>
+                </div>
+
+                <div class="form-field full">
+                  <div id="singleFormError" class="alert-box alert-error hidden"></div>
+                  <div style="display: flex; gap: 10px; align-items: center; margin-top: 4px;">
+                    <button id="submitSingleBtn" class="btn btn-primary" type="submit">Qualify Lead</button>
+                    <button id="resetSingleBtn" class="btn btn-secondary" type="button">Clear</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="card panel-pad">
+              <h2 class="panel-title">Qualification Result</h2>
+              <p class="panel-desc">Structured score, category, rationale, and sales next action.</p>
+
+              <div id="singleResultEmpty" class="empty-state" style="padding: 32px 12px;">
+                <h3>Ready to evaluate</h3>
+                <p>Fill out the lead form or pick a preset, then click <strong>Qualify Lead</strong>.</p>
+              </div>
+
+              <div id="singleResultCard" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="drawer-score-hero">
+                  <div>
+                    <div class="drawer-section-label">Lead Score</div>
+                    <div id="singleResultScore" class="kpi-value">0</div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                    <span id="singleResultTier" class="badge badge-hot">HOT</span>
+                    <span id="singleResultMethod" class="badge badge-neutral mono">rule_based</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="drawer-section-label">Reasoning</div>
+                  <p id="singleResultReason" style="margin: 0; font-size: 14px;"></p>
+                </div>
+
+                <div>
+                  <div class="drawer-section-label">Recommended Next Action</div>
+                  <div id="singleResultNextAction" class="next-action-box"></div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button id="viewInQueueBtn" class="btn btn-secondary btn-sm" type="button">View in Lead Queue →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: UPLOAD CSV ===================== -->
+        <section id="view-csv" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Upload CSV Batch</h1>
+              <p class="page-subtitle">Process a spreadsheet of leads at once. Invalid rows are skipped and logged without crashing.</p>
+            </div>
+            <div class="header-actions">
+              <button id="downloadTemplateBtn" class="btn btn-secondary" type="button">Download CSV Template</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 24px;">
+            <div class="card panel-pad">
+              <h2 class="panel-title">Import CSV File</h2>
+              <p class="panel-desc">Drop any `.csv` file with the required lead columns below.</p>
+
+              <div id="csvDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload CSV file">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <div style="font-weight: 600;">Click to choose a CSV file or drag and drop</div>
+                <div class="status-meta">Processed locally through FastAPI & Pydantic validation</div>
+                <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+              </div>
+
+              <div id="csvUploadStatus" class="hidden"></div>
+
+              <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--outline-variant); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <div>
+                  <div style="font-weight: 600; font-size: 13px;">No CSV handy?</div>
+                  <div class="status-meta">Run the built-in 10-lead sample dataset (`data/sample_leads.csv`).</div>
+                </div>
+                <button id="csvRunSampleBtn" class="btn btn-primary" type="button">Run Sample Dataset</button>
+              </div>
+            </div>
+
+            <div class="card panel-pad">
+              <h2 class="panel-title">Expected CSV Columns</h2>
+              <p class="panel-desc">Every row is validated before scoring. Messy whitespace is automatically trimmed.</p>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="meta-kv"><span class="mono">name</span> — Contact full name (required)</div>
+                <div class="meta-kv"><span class="mono">email</span> — Valid email address (required)</div>
+                <div class="meta-kv"><span class="mono">company</span> — Organization name (required)</div>
+                <div class="meta-kv"><span class="mono">message</span> — Inquiry or context text (required)</div>
+                <div class="meta-kv"><span class="mono">budget</span> — Non-negative numeric USD amount (required)</div>
+                <div class="meta-kv"><span class="mono">source</span> — e.g. <span class="mono">referral</span>, <span class="mono">website</span>, <span class="mono">webinar</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 4: SKIPPED / ERRORS ===================== -->
+        <section id="view-errors" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Skipped Rows & Validation Errors</h1>
+              <p class="page-subtitle">Malformed leads are isolated here so bad CRM rows never break a batch run.</p>
+            </div>
+          </div>
+
+          <div class="card table-panel" style="margin-top: 24px;">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Row</th>
+                    <th>Validation Error</th>
+                    <th>Raw Payload</th>
+                  </tr>
+                </thead>
+                <tbody id="errorsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="emptyErrorsState" class="empty-state">
+              <h3>No skipped rows</h3>
+              <p>When a CSV upload or batch includes invalid emails, missing companies, or non-numeric budgets, they appear here for cleanup.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Lead Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="detailDrawer" class="detail-drawer" aria-label="Lead Details" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerName" style="margin: 0; font-size: 18px; font-weight: 600;">—</h2>
+        <div id="drawerCompanyEmail" class="status-meta" style="margin-top: 4px;">—</div>
+      </div>
+      <button id="closeDrawerBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Close drawer">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-score-hero">
+        <div>
+          <div class="drawer-section-label">Qualification Score</div>
+          <div style="display: flex; align-items: baseline; gap: 6px;">
+            <span id="drawerScore" class="kpi-value">0</span>
+            <span class="status-meta">/ 100</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+          <span id="drawerTierBadge" class="badge badge-hot">HOT</span>
+          <span id="drawerMethodBadge" class="badge badge-neutral mono">rule_based</span>
+        </div>
+      </div>
+
+      <div class="meta-kv-grid">
+        <div class="meta-kv">
+          <div class="drawer-section-label">Budget</div>
+          <div id="drawerBudget" class="tabular-nums" style="font-weight: 600;">$0</div>
+        </div>
+        <div class="meta-kv">
+          <div class="drawer-section-label">Source</div>
+          <div id="drawerSource" style="font-weight: 600;">—</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Lead Inquiry Message</div>
+        <p id="drawerMessage" style="margin: 0; font-size: 14px; color: var(--on-surface);"></p>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Qualification Reasoning</div>
+        <p id="drawerReason" style="margin: 0; font-size: 14px; color: var(--on-surface-variant);"></p>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Recommended Next Action</div>
+        <div id="drawerNextAction" class="next-action-box"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="drawerMarkContactedBtn" class="btn btn-primary" type="button">Mark as Contacted</button>
+      <button id="drawerCopySummaryBtn" class="btn btn-secondary" type="button">Copy Summary</button>
+    </div>
+  </aside>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_CONTACTED_KEY = "leadiq_contacted_ids_v1";
+      const STORAGE_THEME_KEY = "leadiq_theme_v1";
+
+      const PRESETS = {
+        hot: {
+          name: "Sarah Jenkins",
+          email: "sarah.jenkins@cloudscale.io",
+          company: "CloudScale Inc",
+          budget: 75000,
+          source: "referral",
+          message: "We are looking to migrate 200 seats before Q2 and need enterprise pricing and a security review ASAP."
+        },
+        warm: {
+          name: "Priya Nair",
+          email: "priya@vervehealth.org",
+          company: "Verve Health",
+          budget: 18000,
+          source: "webinar",
+          message: "Interested in learning more about your workflow automation features for next quarter."
+        },
+        cold: {
+          name: "Alex Rivera",
+          email: "alex.rivera92@gmail.com",
+          company: "Freelance Studio",
+          budget: 500,
+          source: "website",
+          message: "Just browsing tools for a side project later this year."
+        }
+      };
+
+      const state = {
+        view: "overview",
+        leads: [],
+        errors: [],
+        tierFilter: "all",
+        searchQuery: "",
+        sortBy: "score-desc",
+        selectedLeadKey: null,
+        contacted: new Set(JSON.parse(localStorage.getItem(STORAGE_CONTACTED_KEY) || "[]")),
+        sequenceCounter: 0
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatCurrency(amount) {
+        const num = Number(amount);
+        if (!Number.isFinite(num)) return "$0";
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0
+        }).format(num);
+      }
+
+      function leadKey(item) {
+        return `${item.lead.email.toLowerCase()}::${item.lead.company.toLowerCase()}`;
+      }
+
+      function showToast(message) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        $("toastRegion").appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3200);
+      }
+
+      function tierBadgeHtml(category) {
+        const cat = String(category || "cold").toLowerCase();
+        if (cat === "hot") return '<span class="badge badge-hot">🔥 Hot</span>';
+        if (cat === "warm") return '<span class="badge badge-warm">⚡ Warm</span>';
+        return '<span class="badge badge-cold">❄ Cold</span>';
+      }
+
+      function tierColorVar(category) {
+        if (category === "hot") return "var(--hot)";
+        if (category === "warm") return "var(--warm)";
+        return "var(--cold)";
+      }
+
+      function methodLabel(method) {
+        if (method === "llm") return "AI (LLM)";
+        if (method === "rule_based_fallback") return "Rule Fallback";
+        return "Rule-Based";
+      }
+
+      /* ---------------- Theme ---------------- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(STORAGE_THEME_KEY, theme);
+        const isDark = theme === "dark";
+        $("themeIcon").textContent = isDark ? "☀️" : "🌙";
+        $("themeLabel").textContent = isDark ? "Light mode" : "Dark mode";
+      }
+
+      applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "light");
+
+      $("themeToggleBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* ---------------- Navigation & Mobile Sidebar ---------------- */
+      function setMobileSidebar(open) {
+        $("sidebar").classList.toggle("open", open);
+        $("sidebarBackdrop").classList.toggle("open", open);
+        $("closeSidebarBtn").classList.toggle("hidden", !open);
+      }
+
+      $("openSidebarBtn").addEventListener("click", () => setMobileSidebar(true));
+      $("closeSidebarBtn").addEventListener("click", () => setMobileSidebar(false));
+      $("sidebarBackdrop").addEventListener("click", () => setMobileSidebar(false));
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+        });
+        document.querySelectorAll(".nav-item").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewName);
+        });
+        setMobileSidebar(false);
+      }
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      $("goSingleBtn").addEventListener("click", () => switchView("single"));
+      $("emptySingleBtn").addEventListener("click", () => switchView("single"));
+      $("bannerUploadBtn").addEventListener("click", () => switchView("csv"));
+      $("viewInQueueBtn").addEventListener("click", () => switchView("overview"));
+
+      /* ---------------- Health Polling ---------------- */
+      async function refreshHealth() {
+        try {
+          const res = await fetch("/health");
+          const data = await res.json();
+          if (!res.ok) throw new Error("Health check failed");
+          if (data.llm_configured) {
+            $("healthDot").className = "status-dot ok";
+            $("healthTitle").textContent = "AI Engine Ready";
+            $("healthMeta").textContent = `${data.llm_provider} / ${data.llm_model}`;
+          } else {
+            $("healthDot").className = "status-dot warn";
+            $("healthTitle").textContent = "Rule Fallback Active";
+            $("healthMeta").textContent = `No ${data.llm_provider} key in .env — scoring offline`;
+          }
+        } catch {
+          $("healthDot").className = "status-dot err";
+          $("healthTitle").textContent = "API Disconnected";
+          $("healthMeta").textContent = "Check that uvicorn is running";
+        }
+      }
+
+      /* ---------------- Data Merging & Rendering ---------------- */
+      function ingestBatchResult(batch, replace = true) {
+        const mapped = (batch.results || []).map((item) => ({
+          ...item,
+          _seq: ++state.sequenceCounter
+        }));
+        if (replace) {
+          state.leads = mapped;
+          state.errors = batch.errors || [];
+        } else {
+          state.leads = [...mapped, ...state.leads];
+          state.errors = [...(batch.errors || []), ...state.errors];
+        }
+        renderAll();
+      }
+
+      function ingestSingleLead(qualifiedLead) {
+        const key = leadKey(qualifiedLead);
+        state.leads = [
+          { ...qualifiedLead, _seq: ++state.sequenceCounter },
+          ...state.leads.filter((item) => leadKey(item) !== key)
+        ];
+        renderAll();
+      }
+
+      function getFilteredLeads() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = state.leads.filter((item) => {
+          if (state.tierFilter !== "all" && item.qualification.category !== state.tierFilter) {
+            return false;
+          }
+          if (!q) return true;
+          const haystack = [
+            item.lead.name,
+            item.lead.company,
+            item.lead.email,
+            item.lead.source,
+            item.qualification.reason
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        filtered.sort((a, b) => {
+          if (state.sortBy === "score-asc") return a.qualification.score - b.qualification.score;
+          if (state.sortBy === "budget-desc") return b.lead.budget - a.lead.budget;
+          if (state.sortBy === "recent") return b._seq - a._seq;
+          return b.qualification.score - a.qualification.score;
+        });
+
+        return filtered;
+      }
+
+      function renderKPIs() {
+        const total = state.leads.length;
+        const hot = state.leads.filter((x) => x.qualification.category === "hot").length;
+        const warm = state.leads.filter((x) => x.qualification.category === "warm").length;
+        const cold = state.leads.filter((x) => x.qualification.category === "cold").length;
+        const avg = total
+          ? Math.round(state.leads.reduce((sum, x) => sum + x.qualification.score, 0) / total)
+          : null;
+
+        $("kpiTotal").textContent = total;
+        $("kpiHot").textContent = hot;
+        $("kpiWarm").textContent = warm;
+        $("kpiCold").textContent = cold;
+        $("kpiAvgScore").textContent = avg !== null ? `Avg score: ${avg}/100` : "Avg score: —";
+        $("kpiSkippedNote").textContent = `${state.errors.length} skipped row${state.errors.length === 1 ? "" : "s"}`;
+
+        $("navCountQualified").textContent = total;
+        $("navCountErrors").textContent = state.errors.length;
+        $("exportCsvBtn").disabled = total === 0;
+        $("welcomeBanner").classList.toggle("hidden", total > 0 || state.errors.length > 0);
+
+        document.querySelectorAll(".kpi-card").forEach((card) => {
+          card.classList.toggle("active-filter", card.dataset.kpiFilter === state.tierFilter);
+        });
+        document.querySelectorAll(".pill-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.tierTab === state.tierFilter);
+        });
+
+        const showBar = total > 0;
+        $("tierBarWrap").classList.toggle("hidden", !showBar);
+        if (showBar) {
+          const pHot = (hot / total) * 100;
+          const pWarm = (warm / total) * 100;
+          const pCold = (cold / total) * 100;
+          $("segHot").style.width = `${pHot}%`;
+          $("segWarm").style.width = `${pWarm}%`;
+          $("segCold").style.width = `${pCold}%`;
+          $("tierLegend").innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--hot);"></span>Hot ${hot} (${Math.round(pHot)}%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--warm);"></span>Warm ${warm} (${Math.round(pWarm)}%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--cold);"></span>Cold ${cold} (${Math.round(pCold)}%)</span>
+          `;
+        }
+      }
+
+      function renderLeadsTable() {
+        const tbody = $("leadsTableBody");
+        const rows = getFilteredLeads();
+
+        $("emptyQueueState").classList.toggle("hidden", rows.length > 0);
+        if (!rows.length) {
+          if (state.leads.length > 0) {
+            $("emptyQueueState").querySelector("h3").textContent = "No matching leads";
+            $("emptyQueueState").querySelector("p").textContent = "Try clearing your search or switching the tier filter to All.";
+          } else {
+            $("emptyQueueState").querySelector("h3").textContent = "No leads in your workspace yet";
+            $("emptyQueueState").querySelector("p").textContent = "Load the built-in 10 sample leads, upload a CSV file, or qualify a single lead to populate your triage table.";
+          }
+          tbody.innerHTML = "";
+          return;
+        }
+
+        tbody.innerHTML = rows
+          .map((item) => {
+            const key = leadKey(item);
+            const contacted = state.contacted.has(key);
+            const cat = item.qualification.category;
+            const score = item.qualification.score;
+            const statusPill = contacted
+              ? '<span class="badge badge-success">✓ Contacted</span>'
+              : '<span class="badge badge-neutral">Pending</span>';
+
+            return `
+              <tr data-lead-key="${escapeHtml(key)}">
+                <td>
+                  <div class="lead-cell-name">${escapeHtml(item.lead.name)}</div>
+                  <div class="lead-cell-sub">${escapeHtml(item.lead.company)} · ${escapeHtml(item.lead.email)}</div>
+                </td>
+                <td class="tabular-nums" style="font-weight: 500;">${escapeHtml(formatCurrency(item.lead.budget))}</td>
+                <td><span class="badge badge-neutral">${escapeHtml(item.lead.source)}</span></td>
+                <td>
+                  <div class="score-cell">
+                    <span class="tabular-nums" style="font-weight: 700; width: 26px;">${score}</span>
+                    <div class="score-bar">
+                      <div class="score-fill" style="width: ${score}%; background-color: ${tierColorVar(cat)};"></div>
+                    </div>
+                  </div>
+                </td>
+                <td>${tierBadgeHtml(cat)}</td>
+                <td><div class="reason-truncate">${escapeHtml(item.qualification.reason)}</div></td>
+                <td>${statusPill}</td>
+                <td><button type="button" class="btn btn-secondary btn-sm view-detail-btn" data-lead-key="${escapeHtml(key)}">View details</button></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderErrorsTable() {
+        const tbody = $("errorsTableBody");
+        $("emptyErrorsState").classList.toggle("hidden", state.errors.length > 0);
+        if (!state.errors.length) {
+          tbody.innerHTML = "";
+          return;
+        }
+
+        tbody.innerHTML = state.errors
+          .map((err) => `
+            <tr>
+              <td class="tabular-nums"><span class="badge badge-error">Row ${escapeHtml(err.row_number)}</span></td>
+              <td style="color: var(--error); font-weight: 500;">${escapeHtml(err.error)}</td>
+              <td><code class="mono">${escapeHtml(JSON.stringify(err.raw_data))}</code></td>
+            </tr>
+          `)
+          .join("");
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderLeadsTable();
+        renderErrorsTable();
+      }
+
+      /* ---------------- Drawer ---------------- */
+      function openDrawerByKey(key) {
+        const item = state.leads.find((x) => leadKey(x) === key);
+        if (!item) return;
+        state.selectedLeadKey = key;
+
+        $("drawerName").textContent = item.lead.name;
+        $("drawerCompanyEmail").innerHTML = `${escapeHtml(item.lead.company)} · <a href="mailto:${escapeHtml(item.lead.email)}">${escapeHtml(item.lead.email)}</a>`;
+        $("drawerScore").textContent = item.qualification.score;
+        $("drawerTierBadge").outerHTML = tierBadgeHtml(item.qualification.category).replace('class="badge', 'id="drawerTierBadge" class="badge');
+        $("drawerMethodBadge").textContent = methodLabel(item.qualification.method);
+        $("drawerBudget").textContent = formatCurrency(item.lead.budget);
+        $("drawerSource").textContent = item.lead.source;
+        $("drawerMessage").textContent = item.lead.message;
+        $("drawerReason").textContent = item.qualification.reason;
+        $("drawerNextAction").textContent = item.qualification.next_action;
+
+        const isContacted = state.contacted.has(key);
+        $("drawerMarkContactedBtn").textContent = isContacted ? "✓ Marked as Contacted" : "Mark as Contacted";
+        $("drawerMarkContactedBtn").className = isContacted ? "btn btn-secondary" : "btn btn-primary";
+
+        $("drawerBackdrop").classList.add("open");
+        $("detailDrawer").classList.add("open");
+        $("detailDrawer").setAttribute("aria-hidden", "false");
+      }
+
+      function closeDrawer() {
+        $("drawerBackdrop").classList.remove("open");
+        $("detailDrawer").classList.remove("open");
+        $("detailDrawer").setAttribute("aria-hidden", "true");
+        state.selectedLeadKey = null;
+      }
+
+      $("closeDrawerBtn").addEventListener("click", closeDrawer);
+      $("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDrawer();
+      });
+
+      $("drawerMarkContactedBtn").addEventListener("click", () => {
+        if (!state.selectedLeadKey) return;
+        if (state.contacted.has(state.selectedLeadKey)) {
+          state.contacted.delete(state.selectedLeadKey);
+          showToast("Marked lead as pending outreach.");
+        } else {
+          state.contacted.add(state.selectedLeadKey);
+          showToast("Lead marked as contacted.");
+        }
+        localStorage.setItem(STORAGE_CONTACTED_KEY, JSON.stringify([...state.contacted]));
+        renderLeadsTable();
+        openDrawerByKey(state.selectedLeadKey);
+      });
+
+      $("drawerCopySummaryBtn").addEventListener("click", async () => {
+        const item = state.leads.find((x) => leadKey(x) === state.selectedLeadKey);
+        if (!item) return;
+        const text = [
+          `Lead: ${item.lead.name} (${item.lead.company})`,
+          `Email: ${item.lead.email} | Budget: ${formatCurrency(item.lead.budget)} | Source: ${item.lead.source}`,
+          `Score: ${item.qualification.score}/100 (${item.qualification.category.toUpperCase()})`,
+          `Reason: ${item.qualification.reason}`,
+          `Next Action: ${item.qualification.next_action}`
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied CRM summary to clipboard.");
+        } catch {
+          showToast("Clipboard unavailable in this browser context.");
+        }
+      });
+
+      $("leadsTableBody").addEventListener("click", (e) => {
+        const row = e.target.closest("tr[data-lead-key]");
+        if (row) openDrawerByKey(row.dataset.leadKey);
+      });
+
+      /* ---------------- Filters & Export ---------------- */
+      function setTierFilter(tier) {
+        state.tierFilter = tier;
+        renderKPIs();
+        renderLeadsTable();
+      }
+
+      document.querySelectorAll(".kpi-card").forEach((card) => {
+        card.addEventListener("click", () => setTierFilter(card.dataset.kpiFilter));
+      });
+
+      document.querySelectorAll(".pill-tab").forEach((tab) => {
+        tab.addEventListener("click", () => setTierFilter(tab.dataset.tierTab));
+      });
+
+      $("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderLeadsTable();
+      });
+
+      $("sortSelect").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderLeadsTable();
+      });
+
+      $("exportCsvBtn").addEventListener("click", () => {
+        if (!state.leads.length) return;
+        const headers = ["name", "email", "company", "budget", "source", "score", "category", "method", "reason", "next_action", "contacted"];
+        const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [headers.join(",")];
+        for (const item of getFilteredLeads()) {
+          lines.push([
+            item.lead.name,
+            item.lead.email,
+            item.lead.company,
+            item.lead.budget,
+            item.lead.source,
+            item.qualification.score,
+            item.qualification.category,
+            item.qualification.method,
+            item.qualification.reason,
+            item.qualification.next_action,
+            state.contacted.has(leadKey(item)) ? "yes" : "no"
+          ].map(csvEscape).join(","));
+        }
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "qualified_leads.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exported qualified_leads.csv.");
+      });
+
+      /* ---------------- Sample Dataset Loader ---------------- */
+      async function runSampleLeads() {
+        const buttons = [$("runSampleBtn"), $("bannerSampleBtn"), $("emptySampleBtn"), $("csvRunSampleBtn"), $("mobileQuickSampleBtn")];
+        buttons.forEach((b) => { if (b) b.disabled = true; });
+        try {
+          const res = await fetch("/qualify-sample", { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Failed to load sample leads.");
+          ingestBatchResult(data, true);
+          switchView("overview");
+          showToast(`Qualified ${data.qualified_count} sample leads (${data.failed_count} invalid rows isolated).`);
+        } catch (err) {
+          showToast(err.message || "Error running sample leads.");
+        } finally {
+          buttons.forEach((b) => { if (b) b.disabled = false; });
+        }
+      }
+
+      [$("runSampleBtn"), $("bannerSampleBtn"), $("emptySampleBtn"), $("csvRunSampleBtn"), $("mobileQuickSampleBtn")].forEach((btn) => {
+        if (btn) btn.addEventListener("click", runSampleLeads);
+      });
+
+      /* ---------------- Single Lead Form ---------------- */
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          $("leadName").value = p.name;
+          $("leadEmail").value = p.email;
+          $("leadCompany").value = p.company;
+          $("leadBudget").value = p.budget;
+          $("leadSource").value = p.source;
+          $("leadMessage").value = p.message;
+          $("singleFormError").classList.add("hidden");
+        });
+      });
+
+      $("resetSingleBtn").addEventListener("click", () => {
+        $("singleLeadForm").reset();
+        $("singleFormError").classList.add("hidden");
+      });
+
+      $("singleLeadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = $("singleFormError");
+        errBox.classList.add("hidden");
+
+        const payload = {
+          name: $("leadName").value,
+          email: $("leadEmail").value,
+          company: $("leadCompany").value,
+          budget: $("leadBudget").value === "" ? "" : Number($("leadBudget").value),
+          source: $("leadSource").value,
+          message: $("leadMessage").value
+        };
+        const useLlm = $("leadEngine").value === "auto";
+
+        $("submitSingleBtn").disabled = true;
+        $("submitSingleBtn").textContent = "Qualifying…";
+        try {
+          const res = await fetch(`/qualify-lead?use_llm=${useLlm}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            const msg = Array.isArray(data.errors) && data.errors.length
+              ? data.errors.map((er) => `${er.field.replace(/^body\./, "")}: ${er.message}`).join(" | ")
+              : (data.detail || "Validation failed.");
+            throw new Error(msg);
+          }
+
+          ingestSingleLead(data);
+          $("singleResultEmpty").classList.add("hidden");
+          $("singleResultCard").classList.remove("hidden");
+          $("singleResultScore").textContent = data.qualification.score;
+          $("singleResultTier").outerHTML = tierBadgeHtml(data.qualification.category).replace('class="badge', 'id="singleResultTier" class="badge');
+          $("singleResultMethod").textContent = methodLabel(data.qualification.method);
+          $("singleResultReason").textContent = data.qualification.reason;
+          $("singleResultNextAction").textContent = data.qualification.next_action;
+          showToast(`Qualified ${data.lead.name} as ${data.qualification.category.toUpperCase()} (${data.qualification.score}/100).`);
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove("hidden");
+        } finally {
+          $("submitSingleBtn").disabled = false;
+          $("submitSingleBtn").textContent = "Qualify Lead";
+        }
+      });
+
+      /* ---------------- CSV Upload ---------------- */
+      async function handleCsvFile(file) {
+        if (!file) return;
+        const statusBox = $("csvUploadStatus");
+        statusBox.className = "alert-box";
+        statusBox.style.backgroundColor = "var(--primary-container)";
+        statusBox.style.color = "var(--on-primary-container)";
+        statusBox.textContent = `Processing ${file.name}…`;
+
+        try {
+          const csvText = await file.text();
+          const res = await fetch("/qualify-csv", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ csv_text: csvText })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Failed to parse CSV.");
+
+          ingestBatchResult(data, true);
+          statusBox.className = "alert-box alert-success";
+          statusBox.textContent = `Processed ${data.total_processed} rows from ${file.name}: ${data.qualified_count} qualified, ${data.failed_count} skipped.`;
+          showToast(`Imported ${data.qualified_count} qualified leads from ${file.name}.`);
+          switchView("overview");
+        } catch (err) {
+          statusBox.className = "alert-box alert-error";
+          statusBox.textContent = err.message;
+        }
+      }
+
+      const dropzone = $("csvDropzone");
+      dropzone.addEventListener("click", () => $("csvFileInput").click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          $("csvFileInput").click();
+        }
+      });
+      $("csvFileInput").addEventListener("change", (e) => {
+        handleCsvFile(e.target.files[0]);
+        e.target.value = "";
+      });
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) handleCsvFile(e.dataTransfer.files[0]);
+      });
+
+      $("downloadTemplateBtn").addEventListener("click", () => {
+        const template = [
+          "name,email,company,message,budget,source",
+          'Sarah Jenkins,sarah.jenkins@cloudscale.io,CloudScale Inc,"Need enterprise pricing for 200 seats before Q2.",75000,referral',
+          'Priya Nair,priya@vervehealth.org,Verve Health,"Exploring workflow automation for next quarter.",18000,webinar'
+        ].join("\n");
+        const blob = new Blob([template], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "leadiq_template.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      /* ---------------- Init ---------------- */
+      refreshHealth();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
