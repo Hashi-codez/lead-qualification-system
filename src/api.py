@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from src.llm_client import (
     DEFAULT_MODELS,
@@ -37,7 +42,6 @@ from src.pipeline import (
 
 logger = logging.getLogger(__name__)
 
-BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_INDEX_PATH = Path(__file__).resolve().parent / "static" / "index.html"
 SAMPLE_CSV_PATH = BASE_DIR / "data" / "sample_leads.csv"
 
@@ -109,14 +113,14 @@ def create_app(llm_client: LLMLeadQualifier | None = None) -> FastAPI:
         )
 
     @app.get("/", include_in_schema=False)
-    def serve_ui() -> FileResponse:
+    def serve_ui() -> HTMLResponse:
         """Serve the LeadIQ interactive web workspace."""
         if not STATIC_INDEX_PATH.exists():
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="LeadIQ web UI asset not found.",
             )
-        return FileResponse(STATIC_INDEX_PATH, media_type="text/html")
+        return HTMLResponse(content=STATIC_INDEX_PATH.read_text(encoding="utf-8"))
 
     @app.get("/health", response_model=HealthResponse, status_code=status.HTTP_200_OK)
     def health_check(

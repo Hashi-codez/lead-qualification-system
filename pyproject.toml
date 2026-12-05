@@ -21,3 +21,6 @@ dev = [
 
 [tool.vercel]
 entrypoint = "src.api:app"
+
+[tool.vercel.fastapi.static]
+cdn = false
